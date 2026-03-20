@@ -1,0 +1,4 @@
+venv/ 
+Salida/ 
+config_sesion.json 
+__pycache__/ 
