@@ -1,50 +1,62 @@
 @echo off
-title TIKTOK CONVERTER - RTX 5070 EDITION
+title BLACKWELL SUBTITLER - EMERGENCY REPAIR
 color 0B
 
+:: Asegurar que el script corra en la carpeta donde esta guardado
+cd /d "%~dp0"
+
 echo ======================================================
-echo          TIKTOK CONVERTER - MODO USUARIO
+echo          SISTEMA DE SUBTITULADO IA - BLACKWELL
 echo ======================================================
 
-:: 1. Verificar si existe Python
+:: 1. Verificar si Python existe
 python --version >nul 2>&1
 if %errorlevel% neq 0 (
     color 0C
-    echo [ERROR] Python no esta instalado en este sistema.
-    echo Por favor, instala Python 3.10 o superior para continuar.
+    echo [ERROR] Python no esta instalado o no esta en el PATH.
+    echo Por favor, instala Python 3.10+ y marca "Add to PATH".
     pause
     exit
 )
 
-:: 2. Gestión Automática del Entorno Virtual (venv)
+:: 2. Crear venv si no existe
 if not exist "venv\Scripts\activate.bat" (
     color 0E
-    echo [!] Configurando búnker por primera vez...
-    echo [!] Creando entorno virtual (esto puede tardar un momento)...
+    echo [!] Entorno virtual no detectado. Iniciando construccion...
     python -m venv venv
+    if %errorlevel% neq 0 (
+        echo [ERROR] No se pudo crear el venv. Revisa permisos de disco.
+        pause
+        exit
+    )
     
-    echo [!] Instalando librerias industriales desde requirements.txt...
+    echo [!] Entorno creado. Instalando dependencias de IA...
     call venv\Scripts\activate
-    pip install --upgrade pip
-    pip install -r requirements.txt
+    python -m pip install --upgrade pip
+    
+    :: Verificar si existe el manifiesto
+    if exist "requirements.txt" (
+        pip install -r requirements.txt
+    ) else (
+        echo [!] Alerta: No se encontro requirements.txt. 
+        echo Instalando paquetes basicos de emergencia...
+        pip install openai-whisper opencv-python setuptools-rust
+    )
     cls
     color 0B
-    echo ======================================================
-    echo          TIKTOK CONVERTER - CONFIGURACION LISTA
-    echo ======================================================
 )
 
-:: 3. Activación y Lanzamiento Directo
-echo [1/2] Activando nucleos de procesamiento...
+:: 3. Lanzamiento del Motor
+echo [1/2] Activando nucleos Blackwell sm_120...
 call venv\Scripts\activate
 
-echo [2/2] Iniciando Interfaz Blackwell sm_120...
-python main.py
+echo [2/2] Iniciando auto_subtitulador.py...
+python auto_subtitulador.py
 
+:: Si el programa falla, no cerrar la ventana para ver el error
 if %errorlevel% neq 0 (
     color 0C
     echo.
-    echo [ALERTA] El programa se cerro con un error. 
-    echo Revisa si tienes todas las librerias instaladas.
+    echo [ALERTA] El motor IA se detuvo inesperadamente.
     pause
 )
