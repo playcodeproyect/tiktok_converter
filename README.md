@@ -1,21 +1,32 @@
-# ==== TIKTOK CONVERTER: BLACKWELL APEX v1.2 ====
-Sistema de conversión de video vertical (9:16) con optimización extrema para la arquitectura **NVIDIA RTX 5070 (sm_120)**.
-
-### ⚡ ESPECIFICACIONES TÉCNICAS
-- **Aceleración:** NVIDIA NVENC (H.264)
-- **Preset:** p6 (High Quality / Slower)
-- **Hardware Target:** RTX 5000 Series (Ada Lovelace / Blackwell)
-- **Framework:** Blackwell Bridge v1.1 (DLL Injection Support)
-
-### 🚀 CARACTERÍSTICAS
-- **Sincronía de Hardware:** Ajuste dinámico de VRAM mediante presets de alta fidelidad.
-- **Portabilidad:** Lógica de rutas relativas bajo el Estándar Blackwell Nivel 5.
-- **Sigilo:** Ejecución optimizada para Windows sin consola persistente.
-
-### 🛠️ INSTALACIÓN
-1. Clonar el repositorio.
-2. Instalar dependencias: `pip install numpy torch torchvision transformers customtkinter`.
-3. Asegurar **CUDA Toolkit 13.1** en el sistema para máxima compatibilidad con el Bridge.
+# 🎬 TikTok Converter: Blackwell Edition
+### Ultra-fast Video Resizer for RTX 50-Series
 
 ---
-*Desarrollado bajo el protocolo Blackwell Sovereign.*
+
+## 🇺🇸 English Version
+### Overview
+A high-performance video processing tool designed to convert landscape videos to 9:16 TikTok/Reels format using **Hardware Acceleration**. Optimized for the **RTX 50** (sm_120)** architecture.
+
+### Features
+* **Smart Cropping:** Automatic centering and resizing.
+* **NVENC Support:** Blazing fast rendering using NVIDIA's latest encoders.
+* **Industrial UI:** Dark mode interface powered by CustomTkinter.
+
+---
+
+## 🇲🇽 Versión en Español
+### Descripción General
+Herramienta de procesamiento de video de alto rendimiento diseñada para convertir videos horizontales al formato 9:16 de TikTok/Reels usando **Aceleración por Hardware**. Optimizado para la arquitectura **RTX 50** (sm_120)**.
+
+### Características
+* **Recorte Inteligente:** Centrado y reescalado automático.
+* **Soporte NVENC:** Renderizado ultra rápido usando los encoders de NVIDIA.
+* **Interfaz Industrial:** UI en modo oscuro basada en CustomTkinter.
+
+---
+
+## 💻 Hardware Compatibility
+| Architecture | GPU | Status |
+| :--- | :--- | :--- |
+| **Blackwell (sm_120)** | **RTX 50xx** | **Native** |
+| Ada / Ampere | RTX 40/30xx | Full Support |
