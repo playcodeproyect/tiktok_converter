@@ -1,19 +1,15 @@
-# ==== BLACKWELL STANDARDS v1.5 (UNIFIED) ====
---extra-index-url https://download.pytorch.org/whl/cu128
+# ==== BLACKWELL CONVERTER v1.6 ====
+# Nucleos de Hardware (Cargados por el .bat)
+# torch
+# torchvision
 
-# --- Motor de IA y Modelos ---
-openai-whisper
-transformers==5.3.0
-torch==2.10.0+cu128
-torchvision==0.25.0+cu128
-setuptools-rust
-
-# --- Procesamiento de Video y Datos ---
-numpy==2.4.3
-opencv-python==4.13.0.92
+# Motores de Vision
+opencv-python
+numpy
 Pillow
 
-# --- Interfaz y Sistema ---
+# Interfaz Industrial
 customtkinter
-psutil
 darkdetect
+psutil
+packaging
